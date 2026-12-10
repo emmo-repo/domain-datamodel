@@ -10,13 +10,14 @@
 @base <https://w3id.org/emmo/domain/datamodel/metamodel> .
 
 <https://w3id.org/emmo/domain/datamodel/metamodel> rdf:type owl:Ontology ;
-                                        owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/metamodel> ;
-                                        owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/entity> ;
-                                        dcterms:abstract "A metamodel extension of the simple SOFT7 datamodel for entities."@en ;
-                                        dcterms:creator "Jesper Friis, SINTEF"@en ,
-                                                        "Thomas Hagelien, SINTEF"@en ;
-                                        dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
-                                        dcterms:title "Metamodel module of the datamodel ontology"@en .
+    owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/metamodel> ;
+    owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/entity> ;
+    dcterms:abstract "A metamodel extension of the simple SOFT7 datamodel for entities."@en ;
+    dcterms:creator
+        "Jesper Friis, SINTEF"@en ,
+        "Francesca Lønstad Bleken, SINTEF"@en ;
+    dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
+    dcterms:title "Metamodel module of the datamodel ontology"@en .
 
 #################################################################
 #    Annotation properties
@@ -24,14 +25,14 @@
 
 ###  https://w3id.org/emmo/domain/datamodel#instanceOf
 :instanceOf rdf:type owl:AnnotationProperty ;
-            skos:definition "Relates an instance to the class that describes it."@en ;
-            skos:scopeNote """The semantic meaning of 'instanceOf' is the same as 'rdf:type'.
+    skos:definition "Relates an instance to the class that describes it."@en ;
+    skos:scopeNote """The semantic meaning of 'instanceOf' is the same as 'rdf:type'.
 
 But since first order logic, of which OWL descriptive logic is based on, we introduce 'instanceOf' as an annotation property."""@en ;
-            rdfs:isDefinedBy <rdf:type> ;
-            skos:prefLabel "instanceOf"@en ;
-            rdfs:range :Metadata ;
-            rdfs:domain :Instance .
+    rdfs:isDefinedBy <rdf:type> ;
+    skos:prefLabel "instanceOf"@en ;
+    rdfs:range :Metadata ;
+    rdfs:domain :Instance .
 
 
 ###  http://purl.org/dc/terms/abstract

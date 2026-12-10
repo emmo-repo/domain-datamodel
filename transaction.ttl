@@ -10,13 +10,14 @@
 @base <https://w3id.org/emmo/domain/datamodel/transaction> .
 
 <https://w3id.org/emmo/domain/datamodel/transaction> rdf:type owl:Ontology ;
-                                          owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/transaction> ;
-                                          owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/metamodel> ;
-                                          dcterms:abstract "An extension of the metamodel adding transactions."@en ;
-                                          dcterms:creator "Jesper Friis, SINTEF"@en ,
-                                                          "Thomas Hagelien, SINTEF"@en ;
-                                          dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
-                                          dcterms:title "Transaction module of the datamodel ontology"@en .
+    owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/transaction> ;
+    owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/metamodel> ;
+    dcterms:abstract "An extension of the metamodel adding transactions."@en ;
+    dcterms:creator
+        "Jesper Friis, SINTEF"@en ,
+        "Francesca Lønstad Bleken, SINTEF"@en ;
+    dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
+    dcterms:title "Transaction module of the datamodel ontology"@en .
 
 #################################################################
 #    Object Properties
