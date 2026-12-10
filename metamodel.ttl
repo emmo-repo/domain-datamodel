@@ -12,7 +12,7 @@
 <https://w3id.org/emmo/domain/datamodel/metamodel> rdf:type owl:Ontology ;
     owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/metamodel> ;
     owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/entity> ;
-    dcterms:abstract "A metamodel extension of the simple SOFT7 datamodel for entities."@en ;
+    dcterms:abstract "A metamodel extension of the simple DLite datamodel for entities."@en ;
     dcterms:creator
         "Jesper Friis, SINTEF"@en ,
         "Francesca Lønstad Bleken, SINTEF"@en ;

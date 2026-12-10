@@ -17,7 +17,7 @@
         <https://w3id.org/emmo/1.0.4/reference/symbolic> ,
         <https://w3id.org/emmo/1.0.4/reference/data> ,
         <https://w3id.org/emmo/1.0.4/perspectives/reductionistic> ;
-    dcterms:abstract "This module connects the SOFT7 data model and the metamodel described in entity.ttl and metamodel.ttl, respectively, to EMMO."@en ;
+    dcterms:abstract "This module connects DLite data model and the metamodel described in entity.ttl and metamodel.ttl, respectively, to EMMO."@en ;
     dcterms:creator
         "Jesper Friis, SINTEF"@en ,
         "Francesca Lønstad Bleken, SINTEF"@en ;

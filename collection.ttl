@@ -27,7 +27,7 @@
 :Collection rdf:type owl:Class ;
             rdfs:subClassOf :Instance ;
             skos:definition "A collection is a special type of instance that contains a set of (references to) other instances and relations between these instances."@en ;
-            skos:scopeNote """In SOFT and DLite, collections are implemented as instances with a list of relations (rdf subject-predicate-object triples) as their only property. The member instances are referred to with a label that is local to the collection."""@en ;
+            skos:scopeNote """In DLite, collections are implemented as instances with a list of relations (rdf subject-predicate-object triples) as their only property. The member instances are referred to with a label that is local to the collection."""@en ;
             skos:prefLabel "Collection"@en .
 
 
