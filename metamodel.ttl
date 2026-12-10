@@ -5,6 +5,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix emmo: <https://w3id.org/emmo/domain/emmo#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @base <https://w3id.org/emmo/domain/datamodel/metamodel> .
 
@@ -23,12 +24,12 @@
 
 ###  https://w3id.org/emmo/domain/datamodel#instanceOf
 :instanceOf rdf:type owl:AnnotationProperty ;
-            rdfs:comment "Relates an instance to the class that describes it."@en ,
-                         """The semantic meaning of 'instanceOf' is the same as 'rdf:type'.
+            skos:definition "Relates an instance to the class that describes it."@en ;
+            skos:scopeNote """The semantic meaning of 'instanceOf' is the same as 'rdf:type'.
 
 But since first order logic, of which OWL descriptive logic is based on, we introduce 'instanceOf' as an annotation property."""@en ;
             rdfs:isDefinedBy <rdf:type> ;
-            <http://www.w3.org/2004/02/skos/core#prefLabel> "instanceOf"@en ;
+            skos:prefLabel "instanceOf"@en ;
             rdfs:range :Metadata ;
             rdfs:domain :Instance .
 
@@ -58,13 +59,13 @@ dcterms:title rdf:type owl:AnnotationProperty .
 
 
 ###  http://www.w3.org/2004/02/skos/core#altLabel
-<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty ;
-                                               rdfs:subPropertyOf rdfs:label .
+skos:altLabel rdf:type owl:AnnotationProperty ;
+               rdfs:subPropertyOf rdfs:label .
 
 
 ###  http://www.w3.org/2004/02/skos/core#prefLabel
-<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty ;
-                                                rdfs:subPropertyOf rdfs:label .
+skos:prefLabel rdf:type owl:AnnotationProperty ;
+               rdfs:subPropertyOf rdfs:label .
 
 
 #################################################################
@@ -76,7 +77,7 @@ dcterms:title rdf:type owl:AnnotationProperty .
                    rdfs:subPropertyOf :composition ;
                    rdfs:domain :Instance ;
                    rdfs:range :DimensionValue ;
-                   <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDimensionValue"@en .
+                   skos:prefLabel "hasDimensionValue"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasPropertyValue
@@ -84,7 +85,7 @@ dcterms:title rdf:type owl:AnnotationProperty .
                   rdfs:subPropertyOf :composition ;
                   rdfs:domain :Instance ;
                   rdfs:range :PropertyValue ;
-                  <http://www.w3.org/2004/02/skos/core#prefLabel> "hasPropertyValue"@en .
+                  skos:prefLabel "hasPropertyValue"@en .
 
 
 #################################################################
@@ -95,8 +96,8 @@ dcterms:title rdf:type owl:AnnotationProperty .
 :hasDimensionSize rdf:type owl:DatatypeProperty ;
                   rdfs:domain :DimensionValue ;
                   rdfs:range xsd:integer ;
-                  rdfs:comment "The size of a dimension value."@en ;
-                  <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDimensionSize"@en .
+                  skos:definition "The size of a dimension value."@en ;
+                  skos:prefLabel "hasDimensionSize"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasMeta
@@ -104,16 +105,16 @@ dcterms:title rdf:type owl:AnnotationProperty .
          rdfs:subPropertyOf :dataComposition ;
          rdfs:domain :Instance ;
          rdfs:range xsd:anyURI ;
-         rdfs:comment "Relates an instance to the URI that uniquely identifies the metadata that describes the instance."@en ;
-         <http://www.w3.org/2004/02/skos/core#prefLabel> "hasMeta"@en .
+         skos:definition "Relates an instance to the URI that uniquely identifies the metadata that describes the instance."@en ;
+         skos:prefLabel "hasMeta"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasUUID
 :hasUUID rdf:type owl:DatatypeProperty ;
          rdfs:domain :Instance ;
          rdfs:range xsd:string ;
-         rdfs:comment "Refers to a unique UUID identifying an instance."@en ;
-         <http://www.w3.org/2004/02/skos/core#prefLabel> "hasUUID"@en .
+         skos:definition "Refers to a unique UUID identifying an instance."@en ;
+         skos:prefLabel "hasUUID"@en .
 
 
 #################################################################
@@ -124,18 +125,17 @@ dcterms:title rdf:type owl:AnnotationProperty .
 :BasicMetadataSchema rdf:type owl:Class ;
                      rdfs:subClassOf :Metadata ;
                      :instanceOf :BasicMetadataSchema ;
-                     rdfs:comment "A basic metadata schema that can describe itself."@en ;
-                     <http://www.w3.org/2004/02/skos/core#prefLabel> "BasicMetadataSchema"@en .
+                     skos:definition "A basic metadata schema that can describe itself."@en ;
+                     skos:prefLabel "BasicMetadataSchema"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#DataInstance
 :DataInstance rdf:type owl:Class ;
               rdfs:subClassOf :Instance ;
               :instanceOf :Entity ;
-              rdfs:comment """An instance representing actual data.
-
-It is hence disjoint from Metadata."""@en ;
-              <http://www.w3.org/2004/02/skos/core#prefLabel> "DataInstance"@en .
+              skos:definition "An instance representing actual data."@en ;
+              skos:scopeNote "It is hence disjoint from Metadata."@en ;
+              skos:prefLabel "DataInstance"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#DimensionValue
@@ -146,8 +146,8 @@ It is hence disjoint from Metadata."""@en ;
                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                   owl:onDataRange xsd:integer
                                 ] ;
-                rdfs:comment "Value of a dimension of a an instance."@en ;
-                <http://www.w3.org/2004/02/skos/core#prefLabel> "DimensionValue"@en .
+                skos:definition "Value of a dimension of a an instance."@en ;
+                skos:prefLabel "DimensionValue"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Entity
@@ -159,8 +159,8 @@ It is hence disjoint from Metadata."""@en ;
 :EntitySchema rdf:type owl:Class ;
               rdfs:subClassOf :Metadata ;
               :instanceOf :BasicMetadataSchema ;
-              rdfs:comment "A meta-metadata that describes an entity."@en ;
-              <http://www.w3.org/2004/02/skos/core#prefLabel> "EntitySchema"@en .
+              skos:definition "A meta-metadata that describes an entity."@en ;
+              skos:prefLabel "EntitySchema"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Instance
@@ -188,13 +188,12 @@ It is hence disjoint from Metadata."""@en ;
                                 :Metadata
                               ) ;
           :instanceOf :Metadata ;
-          rdfs:comment """An instance of a metadata.
-
-Instances are uniquely identified by their UUID, but may also have an more human readable identity.
+          skos:definition "An instance of a metadata."@en ;
+          skos:scopeNote """Instances are uniquely identified by their UUID, but may also have an more human readable identity.
 
 Instances holds the values of the dimensions and the properties described by their metadata."""@en ;
-          <http://www.w3.org/2004/02/skos/core#altLabel> "DataObject"@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "Instance"@en .
+          skos:altLabel "DataObject"@en ;
+          skos:prefLabel "Instance"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Metadata
@@ -213,15 +212,16 @@ Instances holds the values of the dimensions and the properties described by the
                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                             owl:onDataRange xsd:string
                           ] ;
-          rdfs:comment "Metadata describing its instances."@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "Metadata"@en .
+          skos:definition "Metadata describing its instances."@en ;
+          skos:prefLabel "Metadata"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#PropertyValue
 :PropertyValue rdf:type owl:Class ;
                rdfs:subClassOf :DataModel ;
-               rdfs:comment "The value of a property of a data object. Since the type system is kept open-ended there are no restriction on the actual value in this ontology. In an actual implementation there will be a restriction."@en ;
-               <http://www.w3.org/2004/02/skos/core#prefLabel> "PropertyValue"@en .
+               skos:definition "The value of a property of a data object."@en ;
+               skos:scopeNote "Since the type system is kept open-ended there are no restriction on the actual value in this ontology. In an actual implementation there will be a restriction."@en ;
+               skos:prefLabel "PropertyValue"@en .
 
 
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi

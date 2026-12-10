@@ -5,16 +5,17 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix emmo: <https://w3id.org/emmo/domain/emmo#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @base <https://w3id.org/emmo/domain/datamodel/entity> .
 
 <https://w3id.org/emmo/domain/datamodel/entity> rdf:type owl:Ontology ;
-                                     owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/entity> ;
-                                     dcterms:abstract "A simple standalone ontology describing the SOFT7 datamodel for entities."@en ;
-                                     dcterms:creator "Jesper Friis, SINTEF"@en ,
-                                                     "Thomas Hagelien, SINTEF"@en ;
-                                     dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
-                                     dcterms:title "Datamodel ontology"@en .
+    owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/entity> ;
+    dcterms:abstract "A simple standalone ontology describing the DLite datamodel."@en ;
+    dcterms:creator "Jesper Friis, SINTEF"@en ,
+    "Francesca Lønstad Bleken, SINTEF"@en ;
+    dcterms:license "https://creativecommons.org/licenses/by/4.0/legalcode" ;
+    dcterms:title "Datamodel ontology"@en .
 
 #################################################################
 #    Annotation properties
@@ -44,122 +45,140 @@ dcterms:publisher rdf:type owl:AnnotationProperty .
 dcterms:title rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#definition
+skos:definition rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#editorialNote
+skos:editorialNote rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#example
+skos:example rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#scopeNote
+skos:scopeNote rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#altLabel
-<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty ;
-                                               rdfs:subPropertyOf rdfs:label .
+skos:altLabel rdf:type owl:AnnotationProperty ;
+    rdfs:subPropertyOf rdfs:label .
 
 
 ###  http://www.w3.org/2004/02/skos/core#prefLabel
-<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty ;
-                                                rdfs:subPropertyOf rdfs:label .
+skos:prefLabel rdf:type owl:AnnotationProperty ;
+    rdfs:subPropertyOf rdfs:label .
 
 
 #################################################################
 #    Object Properties
 #################################################################
 
-###  https://w3id.org/emmo/domain/datamodel#EMMO_23057c59_2137_40ab_84a4_748933a689df
-:EMMO_23057c59_2137_40ab_84a4_748933a689df rdf:type owl:ObjectProperty ;
-                                           rdfs:subPropertyOf :composition ;
-                                           rdfs:domain :Property ;
-                                           rdfs:range :Shape ;
-                                           rdfs:comment "The shape of a property. May be an empty shape."@en ;
-                                           <http://www.w3.org/2004/02/skos/core#prefLabel> "hasShape"@en .
+###  https://w3id.org/emmo/domain/datamodel#hasShape
+:hasShape rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :composition ;
+    rdfs:domain :Property ;
+    rdfs:range :Shape ;
+    skos:definition "The shape of a property."@en ;
+    skos:scopeNote "May be an empty shape."@en ;
+    skos:prefLabel "hasShape"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#aggregation
 :aggregation rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf owl:topObjectProperty ;
-             rdfs:domain :DataModel ;
-             rdfs:range :DataModel ;
-             rdfs:comment "A connection between two entities."@en ,
-                          """In UML this is is a subproperty of aggregation that is not a composition.
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    rdfs:domain :DataModel ;
+    rdfs:range :DataModel ;
+    skos:definition "A connection between two entities."@en ;
+    skos:scopeNote """In UML this is is a subproperty of aggregation that is not a composition.
 
 In EMMO this may be interpreted as 'topological'."""@en ;
-             <http://www.w3.org/2004/02/skos/core#prefLabel> "connection"@en .
+             skos:prefLabel "connection"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#composition
 :composition rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf owl:topObjectProperty ;
-             rdfs:domain :DataModel ;
-             rdfs:range :DataModel ;
-             rdfs:comment """In UML this corresponds to UML composition.
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    rdfs:domain :DataModel ;
+    rdfs:range :DataModel ;
+    skos:definition "Relates a part to its whole."@en ;
+    skos:scopeNote """In UML this corresponds to UML composition.
 
-In EMMO this is a 'mereological'."""@en ,
-                          "Relates a part to its whole."@en ;
-             <http://www.w3.org/2004/02/skos/core#altLabel> "hasPart"@en ;
-             <http://www.w3.org/2004/02/skos/core#prefLabel> "composition"@en .
+In EMMO this is a 'mereological'."""@en ;
+    skos:altLabel "hasPart"@en ;
+    skos:prefLabel "composition"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasDimension
 :hasDimension rdf:type owl:ObjectProperty ;
-              rdfs:subPropertyOf :composition ;
-              rdfs:domain [ rdf:type owl:Class ;
-                            owl:unionOf ( :DimensionExpression
-                                          :Entity
-                                        )
-                          ] ;
-              rdfs:range :Dimension ;
-              rdfs:comment "Relates an entity to one of its dimensions."@en ;
-              <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDimension"@en .
+    rdfs:subPropertyOf :composition ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :DimensionExpression :Entity )
+    ] ;
+    rdfs:range :Dimension ;
+    skos:definition "Relates an entity to one of its dimensions."@en ;
+    skos:prefLabel "hasDimension"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasFirst
 :hasFirst rdf:type owl:ObjectProperty ;
-          rdfs:subPropertyOf :composition ;
-          rdfs:comment "Relates a whole with an ordered set of parts (elements) to its first element."@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "hasFirst"@en .
+    rdfs:subPropertyOf :composition ;
+    skos:definition "Relates a whole with an ordered set of parts (elements) to its first element."@en ;
+    skos:prefLabel "hasFirst"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasFirstDimensionExpression
 :hasFirstDimensionExpression rdf:type owl:ObjectProperty ;
-                             rdfs:subPropertyOf :hasFirst ;
-                             rdfs:domain :Shape ;
-                             rdfs:range :DimensionExpression ;
-                             rdfs:comment "The first dimension expression of a shape."@en ;
-                             <http://www.w3.org/2004/02/skos/core#prefLabel> "hasFirstDimensionExpression"@en .
+    rdfs:subPropertyOf :hasFirst ;
+    rdfs:domain :Shape ;
+    rdfs:range :DimensionExpression ;
+    skos:definition "The first dimension expression of a shape."@en ;
+    skos:prefLabel "hasFirstDimensionExpression"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasNext
 :hasNext rdf:type owl:ObjectProperty ;
-         rdfs:subPropertyOf :aggregation ;
-         rdfs:comment "Relates an element in an ordered list to its next element."@en ;
-         <http://www.w3.org/2004/02/skos/core#prefLabel> "hasNext"@en .
+    rdfs:subPropertyOf :aggregation ;
+    skos:definition "Relates an element in an ordered list to its next element."@en ;
+    skos:prefLabel "hasNext"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasNextDimensionExpression
-:hasNextDimensionExpression rdf:type owl:ObjectProperty ;
-                            rdfs:subPropertyOf :hasNext ;
-                            rdf:type owl:FunctionalProperty ,
-                                     owl:InverseFunctionalProperty ,
-                                     owl:AsymmetricProperty ,
-                                     owl:IrreflexiveProperty ;
-                            rdfs:domain :DimensionExpression ;
-                            rdfs:range :DimensionExpression ;
-                            rdfs:comment "Relates a dimension expression to the next dimension expression."@en ;
-                            <http://www.w3.org/2004/02/skos/core#prefLabel> "hasNextDimensionExpression"@en .
+:hasNextDimensionExpression rdf:type
+        owl:ObjectProperty ,
+        owl:FunctionalProperty ,
+        owl:InverseFunctionalProperty ,
+        owl:AsymmetricProperty ,
+        owl:IrreflexiveProperty ;
+    rdfs:subPropertyOf :hasNext ;
+    rdfs:domain :DimensionExpression ;
+    rdfs:range :DimensionExpression ;
+    skos:definition "Relates a dimension expression to the next dimension expression."@en ;
+    skos:prefLabel "hasNextDimensionExpression"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasProperty
 :hasProperty rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf :composition ;
-             rdfs:domain :Entity ;
-             rdfs:range :Property ;
-             rdfs:comment "Relates an entity to one of its properties."@en ;
-             <http://www.w3.org/2004/02/skos/core#prefLabel> "hasProperty"@en .
+    rdfs:subPropertyOf :composition ;
+    rdfs:domain :Entity ;
+    rdfs:range :Property ;
+    skos:definition "Relates an entity to one of its properties."@en ;
+    skos:prefLabel "hasProperty"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#relation
 :relation rdf:type owl:ObjectProperty ;
-          rdfs:subPropertyOf owl:topObjectProperty ;
-          rdfs:domain :DataModel ;
-          rdfs:range :DataModel ;
-          rdfs:comment """In UML this is is a subproperty of association that is not an aggregation.
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    rdfs:domain :DataModel ;
+    rdfs:range :DataModel ;
+    skos:definition "A generic relation between two DataModel subclasses that is not a connection or composition."@en ;
+    skos:scopeNote """In UML this is is a subproperty of association that is not an aggregation.
 
 In EMMO this may be interpreted as 'semiotical'."""@en ,
-                       "Note that this object property is not in the datamodel ontology, but may be used as a value of the 'hasRelation' data property of 'Property'."@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "relation"@en .
+                         "Note that this object property is not in the datamodel ontology, but may be used as a value of the 'hasRelation' data property of 'Property'."@en ;
+    skos:prefLabel "relation"@en .
 
 
 #################################################################
@@ -168,83 +187,81 @@ In EMMO this may be interpreted as 'semiotical'."""@en ,
 
 ###  https://w3id.org/emmo/domain/datamodel#dataComposition
 :dataComposition rdf:type owl:DatatypeProperty ;
-                 rdfs:domain :DataModel ;
-                 rdfs:comment "Relates a data attribute to the whole (DataModel subclass) that it is a part of."@en ;
-                 <http://www.w3.org/2004/02/skos/core#prefLabel> "dataComposition"@en .
+    rdfs:domain :DataModel ;
+    skos:definition "Relates a data attribute to the whole (DataModel subclass) that it is a part of."@en ;
+    skos:prefLabel "dataComposition"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#dataRelation
 :dataRelation rdf:type owl:DatatypeProperty ;
-              rdfs:comment "A generic relation between a data attribute and a DataModel subclass that is not a connection or composition."@en ,
-                           """In UML this is is a subproperty of association that is not an aggregation.
+    skos:definition "A generic relation between a data attribute and a DataModel subclass that is not a connection or composition."@en ;
+    skos:scopeNote """In UML this is is a subproperty of association that is not an aggregation.
 
 In EMMO this may be interpreted as 'semiotical'."""@en ;
-              <http://www.w3.org/2004/02/skos/core#prefLabel> "dataRelation"@en .
+    skos:prefLabel "dataRelation"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasDescription
 :hasDescription rdf:type owl:DatatypeProperty ;
-                rdfs:subPropertyOf :dataComposition ;
-                rdf:type owl:FunctionalProperty ;
-                rdfs:domain :DataModel ;
-                rdfs:range xsd:string ;
-                rdfs:comment "An human readable description of a class."@en ;
-                <http://www.w3.org/2004/02/skos/core#prefLabel> "hasDescription"@en .
+    rdfs:subPropertyOf :dataComposition ;
+    rdf:type owl:FunctionalProperty ;
+    rdfs:domain :DataModel ;
+    rdfs:range xsd:string ;
+    skos:definition "An human readable description of a class."@en ;
+    skos:prefLabel "hasDescription"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasLabel
 :hasLabel rdf:type owl:DatatypeProperty ;
-          rdfs:subPropertyOf :dataComposition ;
-          rdf:type owl:FunctionalProperty ;
-          rdfs:range xsd:string ;
-          rdfs:comment "Range is defined as xsd:string, even though xsd:NCName would have been more precise, but that is not supported by the FaCT++ reasoner."@en ,
-                       "Refer to a unique and valid C identifier."@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "hasLabel"@en .
+    rdfs:subPropertyOf :dataComposition ;
+    rdf:type owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    skos:definition "Refer to a unique and valid C identifier."@en ;
+    skos:editorialNote "Range is defined as xsd:string, even though xsd:NCName would have been more precise, but that is not supported by the FaCT++ reasoner."@en ;
+    skos:prefLabel "hasLabel"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasRelation
 :hasRelation rdf:type owl:DatatypeProperty ;
-             rdfs:subPropertyOf :dataRelation ;
-             rdfs:comment """In the case that the type of a property refer to an entity, 'hasRelation' can be used to specify the type of relation between the property and the referred entity.
-
-Typical values are:
+    rdfs:subPropertyOf :dataRelation ;
+    skos:definition "In the case that the type of a property refer to an entity, 'hasRelation' can be used to specify the type of relation between the property and the referred entity."@en ;
+    skos:example """Typical values are:
   \"dm:composition\"
   \"dm:connection\"
   \"dm:relation\"
 or any of their sub-properties."""@en ;
-             <http://www.w3.org/2004/02/skos/core#prefLabel> "hasRelation"@en .
+    skos:prefLabel "hasRelation"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasType
 :hasType rdf:type owl:DatatypeProperty ;
-         rdfs:subPropertyOf :dataComposition ;
-         rdfs:domain :Property ;
-         rdfs:range xsd:string ;
-         rdfs:comment "May change in the future."@en ,
-                      "Refer to a comment. Normally just a string with a type name, like \"float\". Ideally this should be an object property referring to a type in an ontology."@en ;
-         <http://www.w3.org/2004/02/skos/core#prefLabel> "hasType"@en .
+    rdfs:subPropertyOf :dataComposition ;
+    rdfs:domain :Property ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "May change in the future."@en ;
+    skos:definition "Refer to a comment. Normally just a string with a type name, like \"float\". Ideally this should be an object property referring to a type in an ontology."@en ;
+    skos:prefLabel "hasType"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasUnit
 :hasUnit rdf:type owl:DatatypeProperty ;
-         rdfs:subPropertyOf :dataComposition ;
-         rdfs:domain :Property ;
-         rdfs:range xsd:string ;
-         rdfs:comment "May be omitted for dimensionless quantities."@en ,
-                      "May change in the future."@en ,
-                      "Refer to a unit. Normally just a string with a conventional unit, like \"m/s\". Ideally this should be an object property referring to a unit in an ontology."@en ;
-         <http://www.w3.org/2004/02/skos/core#prefLabel> "hasUnit"@en .
+    rdfs:subPropertyOf :dataComposition ;
+    rdfs:domain :Property ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "May be omitted for dimensionless quantities."@en ;
+    skos:editorialNote "May change in the future."@en ;
+    skos:definition "Refer to a unit. Normally just a string with a conventional unit, like \"m/s\". Ideally this should be an object property referring to a unit in an ontology."@en ;
+    skos:prefLabel "hasUnit"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#hasValue
 :hasValue rdf:type owl:DatatypeProperty ;
-          rdfs:subPropertyOf :dataComposition ;
-          rdfs:domain :DataModel ;
-          rdfs:range rdf:PlainLiteral ;
-          rdfs:comment """The actual literal value of a dimension expression or a property of a data object.
-
-The syntax of the actual value is implementation dependent."""@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "hasValue"@en .
+    rdfs:subPropertyOf :dataComposition ;
+    rdfs:domain :DataModel ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "The actual literal value of a dimension expression or a property of a data object."@en ;
+    skos:scopeNote "The syntax of the actual value is implementation dependent."@en ;
+    skos:prefLabel "hasValue"@en .
 
 
 #################################################################
@@ -253,115 +270,114 @@ The syntax of the actual value is implementation dependent."""@en ;
 
 ###  https://w3id.org/emmo/domain/datamodel#DataModel
 :DataModel rdf:type owl:Class ;
-           rdfs:comment "A superclass for all classes in the data model ontology."@en ;
-           <http://www.w3.org/2004/02/skos/core#prefLabel> "DataModel"@en .
+    skos:definition "A superclass for all classes in the data model ontology."@en ;
+           skos:prefLabel "DataModel"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Dimension
 :Dimension rdf:type owl:Class ;
-           rdfs:subClassOf :DataModel ,
-                           [ rdf:type owl:Restriction ;
-                             owl:onProperty :hasDescription ;
-                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                             owl:onDataRange xsd:string
-                           ] ,
-                           [ rdf:type owl:Restriction ;
-                             owl:onProperty :hasLabel ;
-                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                             owl:onDataRange xsd:string
-                           ] ;
-           rdfs:comment "A dimension of an Entity. Dimensions have a label, which i unique within the scope of the Entity and a human description."@en ;
-           <http://www.w3.org/2004/02/skos/core#prefLabel> "Dimension"@en .
+    rdfs:subClassOf :DataModel ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasDescription ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasLabel ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ;
+    skos:definition "A dimension of an Entity. Dimensions have a label, which i unique within the scope of the Entity and a human description."@en ;
+    skos:prefLabel "Dimension"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#DimensionExpression
 :DimensionExpression rdf:type owl:Class ;
-                     rdfs:subClassOf :DataModel ,
-                                     [ rdf:type owl:Restriction ;
-                                       owl:onProperty :hasDimension ;
-                                       owl:someValuesFrom :Dimension
-                                     ] ,
-                                     [ rdf:type owl:Restriction ;
-                                       owl:onProperty :hasNextDimensionExpression ;
-                                       owl:allValuesFrom :DimensionExpression
-                                     ] ,
-                                     [ rdf:type owl:Restriction ;
-                                       owl:onProperty :hasValue ;
-                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                       owl:onDataRange xsd:string
-                                     ] ;
-                     rdfs:comment "A dimension expression is a mathematical expression of dimension labels."@en ,
-                                  """Examples:
+    rdfs:subClassOf :DataModel ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasDimension ;
+          owl:someValuesFrom :Dimension
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasNextDimensionExpression ;
+          owl:allValuesFrom :DimensionExpression
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasValue ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ;
+    skos:definition "A dimension expression is a mathematical expression of dimension labels."@en ;
+    skos:example """Examples:
 \"N\"
 \"N+1\"
 \"N+2*M\""""@en ;
-                     <http://www.w3.org/2004/02/skos/core#prefLabel> "DimensionExpression"@en .
+    skos:prefLabel "DimensionExpression"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Entity
 :Entity rdf:type owl:Class ;
-        rdfs:subClassOf :DataModel ,
-                        [ rdf:type owl:Restriction ;
-                          owl:onProperty :hasDimension ;
-                          owl:someValuesFrom :Dimension
-                        ] ,
-                        [ rdf:type owl:Restriction ;
-                          owl:onProperty :hasProperty ;
-                          owl:someValuesFrom :Property
-                        ] ,
-                        [ rdf:type owl:Restriction ;
-                          owl:onProperty :hasDescription ;
-                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                          owl:onDataRange xsd:string
-                        ] ;
-        rdfs:comment """Metadata describing a data object.
-
-An entity is uniquely identified by its IRI."""@en ;
-        <http://www.w3.org/2004/02/skos/core#altLabel> "Metadata"@en ;
-        <http://www.w3.org/2004/02/skos/core#prefLabel> "Entity"@en .
+    rdfs:subClassOf :DataModel ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasDimension ;
+          owl:someValuesFrom :Dimension
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasProperty ;
+          owl:someValuesFrom :Property
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasDescription ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ;
+    skos:definition "Metadata describing a data object."@en ;
+    skos:scopeNote "An entity is uniquely identified by its IRI."@en ;
+    skos:altLabel "Metadata"@en ;
+    skos:prefLabel "Entity"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Property
 :Property rdf:type owl:Class ;
-          rdfs:subClassOf :DataModel ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :EMMO_23057c59_2137_40ab_84a4_748933a689df ;
-                            owl:allValuesFrom :Shape
-                          ] ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasDescription ;
-                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                            owl:onDataRange xsd:string
-                          ] ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasLabel ;
-                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                            owl:onDataRange xsd:string
-                          ] ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasUnit ;
-                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                            owl:onDataRange xsd:string
-                          ] ;
-          rdfs:comment """A property describes one real data element in the corresponding object (instance) in terms of its
+    rdfs:subClassOf :DataModel ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :EMMO_23057c59_2137_40ab_84a4_748933a689df ;
+          owl:allValuesFrom :Shape
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasDescription ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasLabel ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasUnit ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string
+        ] ;
+    skos:definition """A property describes one real data element in the corresponding object (instance) in terms of its
   - type
   - shape
   - unit
 In addition have properties a label (unique within the scope of the entity) and a human description."""@en ;
-          <http://www.w3.org/2004/02/skos/core#prefLabel> "Property"@en .
+          skos:prefLabel "Property"@en .
 
 
 ###  https://w3id.org/emmo/domain/datamodel#Shape
 :Shape rdf:type owl:Class ;
-       rdfs:subClassOf :DataModel ,
-                       [ rdf:type owl:Restriction ;
-                         owl:onProperty :hasFirstDimensionExpression ;
-                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                         owl:onClass :DimensionExpression
-                       ] ;
-       rdfs:comment "An element in the list of of dimension in a property."@en ,
-                    "ShapeElement would have been a better name."@en ;
-       <http://www.w3.org/2004/02/skos/core#prefLabel> "Shape"@en .
+    rdfs:subClassOf :DataModel ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasFirstDimensionExpression ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :DimensionExpression
+        ] ;
+    skos:definition "An element in the list of of dimension in a property."@en ;
+    skos:editorialNote "ShapeElement would have been a better name."@en ;
+    skos:prefLabel "Shape"@en .
 
 
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi
