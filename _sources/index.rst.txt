@@ -1,0 +1,11 @@
+
+.. toctree::
+   :includehidden:
+   :hidden:
+
+   About <about.rst>
+   Reference Index <datamodel.rst>
+
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+

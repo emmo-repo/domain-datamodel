@@ -1,0 +1,15 @@
+=========
+datamodel
+=========
+
+:Ontology IRI: `https://w3id.org/emmo/domain/datamodel <https://w3id.org/emmo/domain/datamodel>`__
+:Namespace: https://w3id.org/emmo/domain/datamodel#
+:Version IRI: `https://w3id.org/emmo/domain/0.0.3/datamodel <https://w3id.org/emmo/domain/0.0.3/datamodel>`__
+:Termsabstract: This module connects the SOFT7 data model and the metamodel described in entity.ttl and metamodel.ttl, respectively, to EMMO.
+:Termscreator:
+
+   - Jesper Friis, SINTEF
+   - Thomas Hagelien, SINTEF
+
+:Termslicense: `https://creativecommons.org/licenses/by/4.0/legalcode <https://creativecommons.org/licenses/by/4.0/legalcode>`__
+:Termstitle: Datamodel ontology
