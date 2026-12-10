@@ -40,7 +40,7 @@
 :hasHash rdf:type owl:DatatypeProperty ;
     rdfs:subPropertyOf :dataRelation ;
     rdfs:domain :Instance ;
-    rdfs:range rdfs:Literal ;
+    rdfs:range xsd:hexBinary ;
     skos:definition "The hash of an instance."@en ;
     skos:scopeNote """This relation is a shortcut for spdx:checksum.
 
