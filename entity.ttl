@@ -92,7 +92,7 @@ skos:prefLabel rdf:type owl:AnnotationProperty ;
     rdfs:domain :DataModel ;
     rdfs:range :DataModel ;
     skos:definition "A connection between two entities."@en ;
-    skos:scopeNote """In UML this is is a subproperty of aggregation that is not a composition.
+    skos:scopeNote """In UML this is a subproperty of aggregation that is not a composition.
 
 In EMMO this may be interpreted as 'topological'."""@en ;
              skos:prefLabel "connection"@en .
@@ -103,10 +103,10 @@ In EMMO this may be interpreted as 'topological'."""@en ;
     rdfs:subPropertyOf owl:topObjectProperty ;
     rdfs:domain :DataModel ;
     rdfs:range :DataModel ;
-    skos:definition "Relates a part to its whole."@en ;
+    skos:definition "Relates a whole to one of its parts."@en ;
     skos:scopeNote """In UML this corresponds to UML composition.
 
-In EMMO this is a 'mereological'."""@en ;
+In EMMO this may be interpreted as 'mereological'."""@en ;
     skos:altLabel "hasPart"@en ;
     skos:prefLabel "composition"@en .
 
@@ -174,11 +174,11 @@ In EMMO this is a 'mereological'."""@en ;
     rdfs:subPropertyOf owl:topObjectProperty ;
     rdfs:domain :DataModel ;
     rdfs:range :DataModel ;
-    skos:definition "A generic relation between two DataModel subclasses that is not a connection or composition."@en ;
-    skos:scopeNote """In UML this is is a subproperty of association that is not an aggregation.
+    skos:definition "A generic relation expressed as an RDF triple."@en ;
+    skos:scopeNote """In UML this is a subproperty of association that is not an aggregation.
 
 In EMMO this may be interpreted as 'semiotical'."""@en ,
-                         "Note that this object property is not in the datamodel ontology, but may be used as a value of the 'hasRelation' data property of 'Property'."@en ;
+    "Note that this object property is not in the datamodel ontology, but may be used as a value of the 'hasRelation' data property of 'Property'."@en ;
     skos:prefLabel "relation"@en .
 
 
@@ -196,7 +196,7 @@ In EMMO this may be interpreted as 'semiotical'."""@en ,
 ###  https://w3id.org/emmo/domain/datamodel#dataRelation
 :dataRelation rdf:type owl:DatatypeProperty ;
     skos:definition "A generic relation between a data attribute and a DataModel subclass that is not a connection or composition."@en ;
-    skos:scopeNote """In UML this is is a subproperty of association that is not an aggregation.
+    skos:scopeNote """In UML this is a subproperty of association that is not an aggregation.
 
 In EMMO this may be interpreted as 'semiotical'."""@en ;
     skos:prefLabel "dataRelation"@en .
@@ -208,7 +208,7 @@ In EMMO this may be interpreted as 'semiotical'."""@en ;
     rdf:type owl:FunctionalProperty ;
     rdfs:domain :DataModel ;
     rdfs:range xsd:string ;
-    skos:definition "An human readable description of a class."@en ;
+    skos:definition "A human-readable description of a class."@en ;
     skos:prefLabel "hasDescription"@en .
 
 
@@ -217,7 +217,7 @@ In EMMO this may be interpreted as 'semiotical'."""@en ;
     rdfs:subPropertyOf :dataComposition ;
     rdf:type owl:FunctionalProperty ;
     rdfs:range xsd:string ;
-    skos:definition "Refer to a unique and valid C identifier."@en ;
+    skos:definition "Refers to a unique and valid C identifier."@en ;
     skos:editorialNote "Range is defined as xsd:string, even though xsd:NCName would have been more precise, but that is not supported by the FaCT++ reasoner."@en ;
     skos:prefLabel "hasLabel"@en .
 
@@ -225,7 +225,7 @@ In EMMO this may be interpreted as 'semiotical'."""@en ;
 ###  https://w3id.org/emmo/domain/datamodel#hasRelation
 :hasRelation rdf:type owl:DatatypeProperty ;
     rdfs:subPropertyOf :dataRelation ;
-    skos:definition "In the case that the type of a property refer to an entity, 'hasRelation' can be used to specify the type of relation between the property and the referred entity."@en ;
+    skos:definition "In the case that the type of a property refers to an entity, 'hasRelation' can be used to specify the type of relation between the property and the referred entity."@en ;
     skos:example """Typical values are:
   \"dm:composition\"
   \"dm:connection\"
@@ -240,7 +240,7 @@ or any of their sub-properties."""@en ;
     rdfs:domain :Property ;
     rdfs:range xsd:string ;
     skos:editorialNote "May change in the future."@en ;
-    skos:definition "Refer to a comment. Normally just a string with a type name, like \"float\". Ideally this should be an object property referring to a type in an ontology."@en ;
+    skos:definition "Refers to a type. Normally just a string with a type name, like \"float\". Ideally this should be an object property referring to a type in an ontology."@en ;
     skos:prefLabel "hasType"@en .
 
 
@@ -251,7 +251,7 @@ or any of their sub-properties."""@en ;
     rdfs:range xsd:string ;
     skos:scopeNote "May be omitted for dimensionless quantities."@en ;
     skos:editorialNote "May change in the future."@en ;
-    skos:definition "Refer to a unit. Normally just a string with a conventional unit, like \"m/s\". Ideally this should be an object property referring to a unit in an ontology."@en ;
+    skos:definition "Refers to a unit. Normally just a string with a conventional unit, like \"m/s\". Ideally this should be an object property referring to a unit in an ontology."@en ;
     skos:prefLabel "hasUnit"@en .
 
 
@@ -288,7 +288,7 @@ or any of their sub-properties."""@en ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
           owl:onDataRange xsd:string
         ] ;
-    skos:definition "A dimension of an Entity. Dimensions have a label, which i unique within the scope of the Entity and a human description."@en ;
+    skos:definition "A dimension of an Entity. Dimensions have a label, which is unique within the scope of the Entity and a human description."@en ;
     skos:prefLabel "Dimension"@en .
 
 
@@ -364,7 +364,7 @@ or any of their sub-properties."""@en ;
   - type
   - shape
   - unit
-In addition have properties a label (unique within the scope of the entity) and a human description."""@en ;
+In addition, properties have a label (unique within the scope of the entity) and a human description."""@en ;
           skos:prefLabel "Property"@en .
 
 
@@ -376,7 +376,7 @@ In addition have properties a label (unique within the scope of the entity) and 
           owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
           owl:onClass :DimensionExpression
         ] ;
-    skos:definition "An element in the list of of dimension in a property."@en ;
+    skos:definition "An element in the list of dimensions in a property."@en ;
     skos:editorialNote "ShapeElement would have been a better name."@en ;
     skos:prefLabel "Shape"@en .
 

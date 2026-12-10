@@ -28,8 +28,8 @@
     skos:definition "Relates an instance to the class that describes it."@en ;
     skos:scopeNote """The semantic meaning of 'instanceOf' is the same as 'rdf:type'.
 
-But since first order logic, of which OWL descriptive logic is based on, we introduce 'instanceOf' as an annotation property."""@en ;
-    rdfs:isDefinedBy <rdf:type> ;
+But since OWL is based on description logic (a decidable fragment of first-order logic), which does not allow an individual to be related to a class via an object property, we introduce 'instanceOf' as an annotation property."""@en ;
+    rdfs:isDefinedBy rdf:type ;
     skos:prefLabel "instanceOf"@en ;
     rdfs:range :Metadata ;
     rdfs:domain :Instance .
@@ -147,7 +147,7 @@ skos:prefLabel rdf:type owl:AnnotationProperty ;
                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                   owl:onDataRange xsd:integer
                                 ] ;
-                skos:definition "Value of a dimension of a an instance."@en ;
+                skos:definition "Value of a dimension of an instance."@en ;
                 skos:prefLabel "DimensionValue"@en .
 
 
@@ -190,9 +190,9 @@ skos:prefLabel rdf:type owl:AnnotationProperty ;
                               ) ;
           :instanceOf :Metadata ;
           skos:definition "An instance of a metadata."@en ;
-          skos:scopeNote """Instances are uniquely identified by their UUID, but may also have an more human readable identity.
+          skos:scopeNote """Instances are uniquely identified by their UUID, but may also have a more human-readable identity.
 
-Instances holds the values of the dimensions and the properties described by their metadata."""@en ;
+Instances hold the values of the dimensions and the properties described by their metadata."""@en ;
           skos:altLabel "DataObject"@en ;
           skos:prefLabel "Instance"@en .
 
@@ -221,7 +221,7 @@ Instances holds the values of the dimensions and the properties described by the
 :PropertyValue rdf:type owl:Class ;
                rdfs:subClassOf :DataModel ;
                skos:definition "The value of a property of a data object."@en ;
-               skos:scopeNote "Since the type system is kept open-ended there are no restriction on the actual value in this ontology. In an actual implementation there will be a restriction."@en ;
+               skos:scopeNote "Since the type system is kept open-ended there are no restrictions on the actual value in this ontology. In an actual implementation there will be a restriction."@en ;
                skos:prefLabel "PropertyValue"@en .
 
 

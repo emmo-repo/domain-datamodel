@@ -28,7 +28,7 @@
            rdfs:subPropertyOf :aggregation ;
            rdfs:domain :Transaction ;
            rdfs:range :Instance ;
-           skos:definition "Relates an transaction instance to its parent instance."@en ;
+           skos:definition "Relates a transaction instance to its parent instance."@en ;
            skos:prefLabel "hasParent"@en .
 
 
@@ -44,7 +44,7 @@
     skos:definition "The hash of an instance."@en ;
     skos:scopeNote """This relation is a shortcut for spdx:checksum.
 
-The triplet
+The triple
 
     :subj dm:hasHash "5d41402abc4b2a76b9719d911017c592..."^^xsd:hexBinary .
 
@@ -84,7 +84,7 @@ is a shortcut for the following:
                                owl:onProperty :hasParentHash ;
                                owl:cardinality "1"^^xsd:nonNegativeInteger
                              ] ;
-             skos:definition "A transaction is an instance who has a parent."@en ;
+             skos:definition "A transaction is an instance that has a parent."@en ;
              skos:scopeNote """The concept of transactions introduces provenance into series of instances. An instance can only have one parent, but the same instance can be the parent of several instances (transactions).
 The parent of a transaction is immutable."""@en ;
              skos:prefLabel "Transaction"@en .
