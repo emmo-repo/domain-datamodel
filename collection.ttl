@@ -3,14 +3,14 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix emmo: <http://emmo.info/emmo#> .
+@prefix emmo: <https://w3id.org/emmo/domain/emmo#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @base <https://w3id.org/emmo/domain/datamodel/collection> .
 
 <https://w3id.org/emmo/domain/datamodel/collection> rdf:type owl:Ontology ;
-                                         owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.2/collection> ;
-                                         owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.2/transaction> ;
+                                         owl:versionIRI <https://w3id.org/emmo/domain/datamodel/0.0.3/collection> ;
+                                         owl:imports <https://w3id.org/emmo/domain/datamodel/0.0.3/transaction> ;
                                          dcterms:abstract "An extension of the metamodel adding collections."@en ;
                                          dcterms:creator "Jesper Friis, SINTEF"@en ,
                                                          "Thomas Hagelien, SINTEF"@en ;
